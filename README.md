@@ -55,7 +55,7 @@ _* FYI to access past editions you have to login to Pluralsight, anonymouse user
 
 WIP: a full index of all courses -> materials
 
-See my [author page for a full list of courses](https://www.pluralsight.com/profile/author/wes-mcclure). 
+See my [author page for a full list of courses](https://app.pluralsight.com/profile/author/wes-mcclure). 
 
 ## Misc
 
