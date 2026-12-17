@@ -6,23 +6,26 @@ courses. This doc explains exactly how to do that, with working commands.
 
 ## The courses section conventions
 
-- Newest courses at the **top** of the list, sorted by publish date descending.
-- One line per course, format:
+- The list is a markdown **table**, newest courses at the **top**, sorted by
+  publish date descending. One row per course:
 
   ```md
-  - [Course Title](https://app.pluralsight.com/library/courses/<slug>) ([repo](https://github.com/g0t4/<repo>)) - <Level>, <duration> (<Mon> <DD>, <YYYY>)
+  | [Course Title](https://app.pluralsight.com/library/courses/<slug>) | [repo](https://github.com/g0t4/<repo>) | <Level> | <duration> | <Mon> <DD>, <YYYY> |
   ```
 
-  A template line lives at the bottom of `README.md` under `## template:`.
+  A template row lives at the bottom of `README.md` under `## template:`.
 - Course links use the `https://app.pluralsight.com/library/courses/<slug>` form
   (newer entries). Older entries use `https://www.pluralsight.com/courses/<slug>`
   or `/library/courses/<slug>/table-of-contents` — leave those alone unless asked.
-- If there's no **public** companion repo, write `_(no public repo)_` instead of
+- If there's no **public** companion repo, put `—` in the Repo cell instead of
   the repo link. Never link a private repo.
 - One repo may cover multiple courses (e.g. all six Bash series courses link to
   `https://github.com/g0t4/course-bash`).
-- Edition series (1st/2nd/3rd Edition) are indented sub-bullets; past-edition
-  entries may be suffixed with `*` (see the footnote at the end of the section).
+- Editions are separate rows, sorted by date like everything else, with the
+  edition in the title, e.g. `Getting Started with Jenkins (3rd Edition)`. Past
+  editions you can't view anonymously get a trailing `*` on the title (see the
+  footnote under the table). Hand-maintained A Cloud Guru links go in the title
+  cell as `(also on [...](...))`.
 - Duration/dates in the list are informational; the API provides them (see below).
 
 ## How to get the authoritative course list (no browser needed)
@@ -81,9 +84,9 @@ gh api repos/g0t4/course-bash/readme --jq .content | base64 -d
    `README.md`, plus any README entries missing their Pluralsight link.
 2. `gh repo list` to find public companion repos; verify when in doubt by looking
    inside the repo (tree/README). Mark unambiguous-no-public-repo courses
-   `_(no public repo)_`.
-3. Edit `README.md`: add new courses at the top in the established format; fill
-   in missing links; keep existing edition sub-bullets and footnotes intact.
+   `—`.
+3. Edit `README.md`: add new rows at the top of the table; fill
+   in missing links; keep the footnote intact.
 4. Show the diff (`git diff`) for review.
 5. Commit **only** `README.md` (and `AGENTS.md` if changed) with:
 
@@ -100,8 +103,8 @@ gh api repos/g0t4/course-bash/readme --jq .content | base64 -d
 
 - **Sort order**: after editing, confirm dates descend top to bottom. Fixing a
   wrong date means *moving* the line too, not just editing the date.
-- **Separator**: every line has ` - ` before the level (`...) - Beginner, 44m`),
-  including `_(no public repo)_` lines. No stray spaces inside `[Title ]`.
+- **Table shape**: every row has exactly 5 cells (Course, Repo, Level, Length,
+  Published). No stray spaces inside `[Title ]`, and never a `|` inside a title.
 - **Date source**: the list is ordered by the API `displayDate` (original publish
   date). Pluralsight can later mark a course "updated" for new content, so a
   README date that differs from the API may be that update date, not a typo
@@ -112,7 +115,7 @@ gh api repos/g0t4/course-bash/readme --jq .content | base64 -d
   a similarly named repo may be an unused stub. Check the tree and `pushed_at`
   before swapping a repo link. Don't change an existing link without evidence.
 - **Private repos**: `isPrivate: true` repos (e.g. `course-alert-fatigue`) mean
-  `_(no public repo)_`, even if the name matches the course perfectly.
+  `—` in the Repo cell, even if the name matches the course perfectly.
 - **WIP entries**: if the API shows the course `published`, drop `WIP` and fill in
   level, duration and date.
 - **Retired courses** (e.g. xAI Grok) already in the README stay; don't remove them.
