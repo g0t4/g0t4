@@ -5,8 +5,8 @@
 - X [@g0t4](https://x.com/g0t4)
 
 ## Courses:
-- Testing and Debugging Ansible Automation - Intermediate, 1h 39m (Sep 16, 2026)
-- Automate Common Admin Tasks with Ansible - Intermediate, 1h 46m (Jul 09, 2026)
+- [Testing and Debugging Ansible Automation](https://app.pluralsight.com/library/courses/ansible-testing-debugging-automation) ([repo](https://github.com/g0t4/course-ansible-admin)) Intermediate, 1h 39m (Sep 16, 2026)
+- [Automate Common Admin Tasks with Ansible ](https://app.pluralsight.com/library/courses/automate-common-admin-tasks-ansible) ([repo](https://github.com/g0t4/course-ansible-admin)) - Intermediate, 1h 46m (Jul 09, 2026)
 - Simplifying Python Applications Through Functions and Modules - Intermediate, 1h 38m (Jun 09, 2026)
 - Agents, Tools, and Planning Foundations with LangChain - Beginner, 2h 6m (May 14, 2026)
 - Thoughtful Automation Practices - Beginner, 24m (Mar 31, 2026)
