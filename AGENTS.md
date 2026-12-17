@@ -107,9 +107,9 @@ gh api repos/g0t4/course-bash/readme --jq .content | base64 -d
   README date that differs from the API may be that update date, not a typo
   (e.g. Python Functions and Modules: Jul 11, 2025 vs. an earlier Jun 09, 2026).
   Use the API date for ordering and entries; mention any mismatch to Wes.
-- **Repo choice**: a same-named repo can be an empty stub (e.g.
-  `course-ansible-testing-debugging` is only a `.gitignore`; that course's lab
-  lives in `course-ansible-admin/testing_lab`). Check the tree and `pushed_at`
+- **Repo choice**: one repo can back several courses (both Ansible admin courses
+  use `course-ansible-admin`; the testing course's lab is in `testing_lab/`), and
+  a similarly named repo may be an unused stub. Check the tree and `pushed_at`
   before swapping a repo link. Don't change an existing link without evidence.
 - **Private repos**: `isPrivate: true` repos (e.g. `course-alert-fatigue`) mean
   `_(no public repo)_`, even if the name matches the course perfectly.
