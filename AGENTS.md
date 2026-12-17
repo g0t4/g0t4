@@ -96,6 +96,31 @@ gh api repos/g0t4/course-bash/readme --jq .content | base64 -d
    Never `git add -A` / `git commit -a`. Wes reviews and pushes himself — do not
    push.
 
+## Common mistakes (check before committing)
+
+- **Sort order**: after editing, confirm dates descend top to bottom. Fixing a
+  wrong date means *moving* the line too, not just editing the date.
+- **Separator**: every line has ` - ` before the level (`...) - Beginner, 44m`),
+  including `_(no public repo)_` lines. No stray spaces inside `[Title ]`.
+- **Date source**: the list is ordered by the API `displayDate` (original publish
+  date). Pluralsight can later mark a course "updated" for new content, so a
+  README date that differs from the API may be that update date, not a typo
+  (e.g. Python Functions and Modules: Jul 11, 2025 vs. an earlier Jun 09, 2026).
+  Use the API date for ordering and entries; mention any mismatch to Wes.
+- **Repo choice**: a same-named repo can be an empty stub (e.g.
+  `course-ansible-testing-debugging` is only a `.gitignore`; that course's lab
+  lives in `course-ansible-admin/testing_lab`). Check the tree and `pushed_at`
+  before swapping a repo link. Don't change an existing link without evidence.
+- **Private repos**: `isPrivate: true` repos (e.g. `course-alert-fatigue`) mean
+  `_(no public repo)_`, even if the name matches the course perfectly.
+- **WIP entries**: if the API shows the course `published`, drop `WIP` and fill in
+  level, duration and date.
+- **Retired courses** (e.g. xAI Grok) already in the README stay; don't remove them.
+- **Verify before committing**: re-run the API command and compare every touched
+  line (title, slug, level, duration, date) against it.
+- **Public file**: this repo is a public profile. Don't put secrets, private repo
+  names or personal details in `AGENTS.md`.
+
 ## Misc gotchas
 
 - `pluralsight.com` serves an error page for unknown slugs rather than 404ing
